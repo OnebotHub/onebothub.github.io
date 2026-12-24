@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var ios = /iPad|iPhone|iPod/i.test(ua)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var android = /Android/i.test(ua);
+      document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
+    })();
+  </script>
+  <title>Applications</title>
+  <style>
+    * { box-sizing: border-box; }
+    html,
+    body {
+      height: 100%;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f6f8;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 100dvh;
+    }
+    .page {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+    }
+    .page-header {
+      flex-shrink: 0;
+      margin-bottom: 16px;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .page-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      scrollbar-gutter: stable;
+      margin-right: -16px;
+      padding-right: 16px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 12px; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 0;
+      box-shadow: none;
+    }
+    thead th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 16px;
+      background: #fafbfc;
+      border-bottom: 1px solid #eee;
+    }
+    thead th.col-logo { width: 88px; text-align: center; }
+    thead th.col-meta-group {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #555;
+      padding: 12px 10px 8px;
+      border-bottom: 1px solid #e8ecf0;
+    }
+    thead th.col-meta-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #888;
+      padding: 8px 14px 12px;
+      vertical-align: top;
+      width: 130px;
+      min-width: 130px;
+    }
+    thead th.col-meta-sub span {
+      display: block;
+      line-height: 1.45;
+    }
+    thead th.col-dl-sub {
+      padding: 8px 8px 12px;
+      width: 96px;
+    }
+    td.meta.meta-stack {
+      width: 130px;
+      min-width: 130px;
+      padding: 14px 14px;
+      vertical-align: middle;
+    }
+    .meta-ver { font-size: 0.9rem; font-weight: 500; line-height: 1.35; }
+    .meta-date { font-size: 0.85rem; color: #555; margin-top: 6px; line-height: 1.35; white-space: nowrap; }
+    thead th.col-dl { width: 96px; text-align: center; }
+    tr { border-bottom: 1px solid #eee; }
+    tr:last-child { border-bottom: none; }
+    td { padding: 14px 12px; vertical-align: middle; }
+    td.logo { width: 88px; text-align: center; }
+    td.logo img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 1px solid #e8ecf0;
+      object-fit: cover;
+    }
+    .name-en { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+    .name-zh { font-size: 0.95rem; color: #444; margin-top: 4px; line-height: 1.35; }
+    .name-pkg {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    td.download { text-align: center; vertical-align: middle; }
+    .dl-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 72px;
+    }
+    .dl-stub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      border: 1px dashed #d0d4da;
+      background: #f8f9fa;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      user-select: none;
+      pointer-events: none;
+    }
+    a.dl-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #fff;
+      background: #1a73e8;
+    }
+    a.dl-live.dl-ios { background: #444; }
+    .dl-btn { min-width: 72px; height: 36px; padding: 0 10px; }
+    .dl-qr {
+      width: 72px;
+      height: 72px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    button.dl-qr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      color: #444;
+      background: #fff;
+      border: 1px solid #c8ccd2;
+    }
+    button.dl-qr-btn:hover { background: #f3f4f6; }
+    .dl-mobile { display: none; }
+    .dl-desktop { display: inline-flex; }
+    .qr-popover {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .qr-popover[hidden] { display: none; }
+    .qr-popover__panel {
+      position: relative;
+      padding: 16px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    .qr-popover__host canvas {
+      display: block;
+      width: 200px;
+      height: 200px;
+      border-radius: 8px;
+    }
+    .qr-popover__close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: #666;
+      background: transparent;
+      cursor: pointer;
+    }
+    .qr-popover__close:hover { background: #f0f0f0; color: #222; }
+    .dl-cell { min-height: 40px; }
+    .search-wrap {
+      width: 100%;
+    }
+    #app-search {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    #app-search:focus {
+      outline: none;
+      border-color: #888;
+    }
+    tr[hidden] { display: none; }
+    .no-results {
+      display: none;
+      padding: 16px 0;
+      color: #888;
+    }
+    .no-results.visible { display: block; }
+    @media (max-width: 959px) {
+      body { padding: 16px 12px; }
+      .page-scroll {
+        margin-right: -12px;
+        padding-right: 12px;
+      }
+      .page-header { margin-bottom: 12px; }
+      h1 { font-size: 1.25rem; margin-bottom: 10px; }
+      #app-search { font-size: 16px; padding: 12px 14px; }
+      .dl-mobile { display: inline-flex; }
+      .dl-desktop { display: none !important; }
+      a.dl-live.dl-mobile,
+      .dl-stub.dl-btn.dl-mobile {
+        width: 116px;
+        min-width: 116px;
+        max-width: 116px;
+        height: 44px;
+        min-height: 44px;
+        max-height: 44px;
+        padding: 0 10px;
+        box-sizing: border-box;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      a.dl-live.dl-ios.dl-mobile { font-size: 0.75rem; }
+      .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+        box-shadow: none;
+        background: transparent;
+        border-radius: 0;
+      }
+      table {
+        display: block;
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+      }
+      thead { display: none; }
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      tbody tr[hidden] { display: none !important; }
+      tbody tr {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) 116px;
+        column-gap: 12px;
+        row-gap: 0;
+        align-items: stretch;
+        padding: 14px 14px 12px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.07);
+        border-bottom: none;
+      }
+      tbody td {
+        display: block;
+        padding: 0;
+        width: auto;
+        min-width: 0;
+        border: none;
+      }
+      tbody td.logo {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        text-align: left;
+      }
+      tbody td.logo img {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: block;
+      }
+      tbody td.names {
+        grid-column: 2 / 4;
+        grid-row: 1;
+        align-self: center;
+        min-width: 0;
+        padding-bottom: 10px;
+      }
+      tbody td.names .name-en { font-size: 1.05rem; }
+      tbody td.names .name-pkg { font-size: 0.75rem; margin-top: 4px; }
+      tbody td.meta.meta-stack {
+        grid-column: 2;
+        padding: 12px 0;
+        margin: 0;
+        border-top: 1px solid #eceef1;
+        align-self: center;
+      }
+      tbody td.meta.meta-stack::before {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 4px;
+      }
+      tbody td:nth-child(3).meta.meta-stack::before { content: "Android (APK)"; }
+      tbody td:nth-child(5).meta.meta-stack::before { content: "iOS (App Store)"; }
+      tbody td.meta.meta-stack .meta-ver,
+      tbody td.meta.meta-stack .meta-date {
+        display: inline;
+        font-size: 0.88rem;
+        margin: 0;
+      }
+      tbody td.meta.meta-stack .meta-date {
+        color: #666;
+      }
+      tbody td.meta.meta-stack .meta-date::before {
+        content: " · ";
+        color: #bbb;
+      }
+      tbody td.download {
+        grid-column: 3;
+        padding: 12px 0;
+        margin: 0;
+        border-top: 1px solid #eceef1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      tbody td.download .dl-cell {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 116px;
+        min-height: 44px;
+        gap: 0;
+      }
+      tbody td.meta.meta-stack:nth-child(3),
+      tbody td.download:nth-child(4) {
+        grid-row: 2;
+      }
+      tbody td.meta.meta-stack:nth-child(5),
+      tbody td.download:nth-child(6) {
+        grid-row: 3;
+      }
+      .meta-date { white-space: normal; }
+      html[data-platform="ios"] tbody td:nth-child(3),
+      html[data-platform="ios"] tbody td:nth-child(4),
+      html[data-platform="android"] tbody td:nth-child(5),
+      html[data-platform="android"] tbody td:nth-child(6) {
+        display: none !important;
+      }
+      html[data-platform="ios"] tbody td.meta.meta-stack:nth-child(5),
+      html[data-platform="ios"] tbody td.download:nth-child(6),
+      html[data-platform="android"] tbody td.meta.meta-stack:nth-child(3),
+      html[data-platform="android"] tbody td.download:nth-child(4) {
+        grid-row: 2;
+      }
+    }
+    @media (min-width: 960px) and (max-width: 1100px) {
+      thead th.col-meta-sub,
+      td.meta.meta-stack {
+        width: 118px;
+        min-width: 118px;
+      }
+      td { padding: 12px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Applications</h1>
+      <div class="search-wrap">
+        <input type="search" id="app-search" placeholder="Search name, package…" autocomplete="off" spellcheck="false">
+      </div>
+    </header>
+    <div class="page-scroll">
+      <p class="no-results" id="no-results">No matches</p>
+      <div class="table-wrap">
+  <table id="app-table">
+    <thead>
+      <tr>
+        <th class="col-logo" scope="col" rowspan="2"></th>
+        <th scope="col" rowspan="2">App</th>
+        <th class="col-meta-group" scope="colgroup" colspan="2">Android (APK)</th>
+        <th class="col-meta-group" scope="colgroup" colspan="2">iOS (App Store)</th>
+      </tr>
+      <tr>
+        <th class="col-meta-sub" scope="col"><span>Version</span><span>Release date</span></th>
+        <th class="col-dl-sub" scope="col"></th>
+        <th class="col-meta-sub" scope="col"><span>Version</span><span>Release date</span></th>
+        <th class="col-dl-sub" scope="col"></th>
+      </tr>
+    </thead>
+    <tbody>
+    <tr data-search="Somatic Building 体感积木 com.aiqi.somaticbuildingtp somaticbuildingtp">
+      <td class="logo"><img src="images/logos/somaticbuildingtp.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Somatic Building</div>
+        <div class="name-zh">体感积木</div>
+        <div class="name-pkg">com.aiqi.somaticbuildingtp</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.4.7</div><div class="meta-date">23.10.2023</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://www.danji100.com/app/202399.html" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://www.danji100.com/app/202399.html">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.4.7</div><div class="meta-date">03.08.2023</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/cn/app/%E4%BD%93%E6%84%9F%E7%A7%AF%E6%9C%A8/id6450128550" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/cn/app/%E4%BD%93%E6%84%9F%E7%A7%AF%E6%9C%A8/id6450128550">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="ONEBOT BRICK 积木世界 com.aiqi.blockworld blockworld">
+      <td class="logo"><img src="images/logos/blockworld.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">ONEBOT BRICK</div>
+        <div class="name-zh">积木世界</div>
+        <div class="name-pkg">com.aiqi.blockworld</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.3.42</div><div class="meta-date">20.03.2025</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/ji-mu-shi-jie/com.aiqi.blockworld/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/ji-mu-shi-jie/com.aiqi.blockworld/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.3.39</div><div class="meta-date">07.08.2024</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/%E7%A7%AF%E6%9C%A8%E4%B8%96%E7%95%8C/id1397266312" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/%E7%A7%AF%E6%9C%A8%E4%B8%96%E7%95%8C/id1397266312">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Jupiter Dawn 木星黎明 com.aiqi.robotwar robotwar">
+      <td class="logo"><img src="images/logos/robotwar.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Jupiter Dawn</div>
+        <div class="name-zh">木星黎明</div>
+        <div class="name-pkg">com.aiqi.robotwar</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">2.1.8</div><div class="meta-date">21.08.2024</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/mu-xing-li-ming/com.aiqi.robotwar/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/mu-xing-li-ming/com.aiqi.robotwar/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">2.1.7</div><div class="meta-date">01.03.2024</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8E/id1504199065" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8E/id1504199065">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Jupiter Dawn X 木星黎明X com.aiqi.onebotwartw onebotwartw">
+      <td class="logo"><img src="images/logos/solarX.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Jupiter Dawn X</div>
+        <div class="name-zh">木星黎明X</div>
+        <div class="name-pkg">com.aiqi.onebotwartw</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.0</div><div class="meta-date">21.07.2025</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8Ex/com.aiqi.onebotwartw/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8Ex/com.aiqi.onebotwartw/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.1.3</div><div class="meta-date">01.10.2022</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8Ex/id1562954143" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8Ex/id1562954143">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Super Controller 超级手柄 com.aiqi.SuperHandleGlobal SuperHandleGlobal">
+      <td class="logo"><img src="images/logos/SuperHandleGlobal.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Super Controller</div>
+        <div class="name-zh">超级手柄</div>
+        <div class="name-pkg">com.aiqi.SuperHandleGlobal</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.5</div><div class="meta-date">26.11.2025</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/super-controller/com.aiqi.SuperHandleGlobal/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/super-controller/com.aiqi.SuperHandleGlobal/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.4</div><div class="meta-date">21.09.2023</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/supercontroller/id6462661491" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/supercontroller/id6462661491">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Thousand-year tenon 千年榫 com.aiqi.qianniansun qianniansun">
+      <td class="logo"><img src="images/logos/qianniansun.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Thousand-year tenon</div>
+        <div class="name-zh">千年榫</div>
+        <div class="name-pkg">com.aiqi.qianniansun</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.1</div><div class="meta-date">27.06.2026</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://www.cr173.com/soft/1248925.html" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://www.cr173.com/soft/1248925.html">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.1</div><div class="meta-date">20.08.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/%E5%8D%83%E5%B9%B4%E6%A6%AB/id1501128481" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/%E5%8D%83%E5%B9%B4%E6%A6%AB/id1501128481">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Circle Tracker ONEBOT 反履机甲 com.aiqi.onebotCrawler onebotCrawler">
+      <td class="logo"><img src="images/logos/onebotCrawler.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Circle Tracker</div>
+        <div class="name-zh">ONEBOT 反履机甲</div>
+        <div class="name-pkg">com.aiqi.onebotCrawler</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.4.2</div><div class="meta-date">17.03.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/circle-tracker/com.aiqi.onebotCrawler/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/circle-tracker/com.aiqi.onebotCrawler/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.4.2</div><div class="meta-date">03.03.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/circle-tracker/id1460564982" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/circle-tracker/id1460564982">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="ONEBOT EDU ONEBOT EDU com.aiqi.onebot onebot">
+      <td class="logo"><img src="images/logos/onebot.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">ONEBOT EDU</div>
+        <div class="name-zh">ONEBOT EDU</div>
+        <div class="name-pkg">com.aiqi.onebot</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.3.0</div><div class="meta-date">03.02.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/onebot-edu/com.aiqi.onebot/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/onebot-edu/com.aiqi.onebot/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.2.1</div><div class="meta-date">21.12.2019</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/onebot-edu/id1390537343" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/onebot-edu/id1390537343">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="ONEBOT ONEBOT com.aiqi.onebotPro onebotPro">
+      <td class="logo"><img src="images/logos/onebotPro.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">ONEBOT</div>
+        <div class="name-zh">ONEBOT</div>
+        <div class="name-pkg">com.aiqi.onebotPro</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">—</div><div class="meta-date">—</div></td>
+      <td class="download"><div class="dl-cell"><span class="dl-stub dl-btn dl-mobile">—</span><span class="dl-stub dl-qr dl-desktop">QR</span></div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.2.0</div><div class="meta-date">31.12.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/onebot/id1476510543" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/onebot/id1476510543">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Mi Mini Robot Builder 米兔智能积木 com.aiqi.miminirobot miminirobot">
+      <td class="logo"><img src="images/logos/hydra.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Mi Mini Robot Builder</div>
+        <div class="name-zh">米兔智能积木</div>
+        <div class="name-pkg">com.aiqi.miminirobot</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.3</div><div class="meta-date">11.03.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/mi-mini-robot-builder/com.aiqi.miminirobot/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/mi-mini-robot-builder/com.aiqi.miminirobot/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.1</div><div class="meta-date">15.09.2021</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/mi-mini-robot-builder/id1402505831" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/mi-mini-robot-builder/id1402505831">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="MiTuBuilder 积木机器人 com.iqi.MiTuBuilder MiTuBuilder">
+      <td class="logo"><img src="images/logos/mitubuilder.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">MiTuBuilder</div>
+        <div class="name-zh">积木机器人</div>
+        <div class="name-pkg">com.iqi.MiTuBuilder</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">3.0.1</div><div class="meta-date">09.09.2022</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/ji-mu-ji-qi-ren/com.iqi.MiTuBuilder/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/ji-mu-ji-qi-ren/com.iqi.MiTuBuilder/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">3.0.1</div><div class="meta-date">24.03.2022</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/%E7%A7%AF%E6%9C%A8%E6%9C%BA%E5%99%A8%E4%BA%BA/id1166057914" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/%E7%A7%AF%E6%9C%A8%E6%9C%BA%E5%99%A8%E4%BA%BA/id1166057914">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Dragonfly Programming 蜻蜓编程 com.aiqi.BlockProgramming BlockProgramming">
+      <td class="logo"><img src="images/logos/blockprogrammin.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Dragonfly Programming</div>
+        <div class="name-zh">蜻蜓编程</div>
+        <div class="name-pkg">com.aiqi.BlockProgramming</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">5.1.3</div><div class="meta-date">26.11.2024</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/qing-ting-bian-cheng/com.aiqi.BlockProgramming/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/qing-ting-bian-cheng/com.aiqi.BlockProgramming/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">5.1.3</div><div class="meta-date">13.03.2024</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/cn/app/%E8%9C%BB%E8%9C%93%E7%BC%96%E7%A8%8B/id1531660263" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/cn/app/%E8%9C%BB%E8%9C%93%E7%BC%96%E7%A8%8B/id1531660263">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Mars Rover 火星漫游 com.aiqi.marswar marswar">
+      <td class="logo"><img src="images/logos/marsRover.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Mars Rover</div>
+        <div class="name-zh">火星漫游</div>
+        <div class="name-pkg">com.aiqi.marswar</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.4</div><div class="meta-date">26.11.2024</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/huo-xing-man-you/com.aiqi.marswar/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/huo-xing-man-you/com.aiqi.marswar/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.1</div><div class="meta-date">15.12.2021</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/cn/app/%E7%81%AB%E6%98%9F%E6%BC%AB%E6%B8%B8/id1596565175" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/cn/app/%E7%81%AB%E6%98%9F%E6%BC%AB%E6%B8%B8/id1596565175">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Mi Robot Builder Global Mi Robot Builder Global com.iqi.mirobotbuilderglobal mirobotbuilderglobal">
+      <td class="logo"><img src="images/logos/mirobotbuilderglobal.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Mi Robot Builder Global</div>
+        <div class="name-zh">Mi Robot Builder Global</div>
+        <div class="name-pkg">com.iqi.mirobotbuilderglobal</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.7.4</div><div class="meta-date">22.03.2019</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/mi-robot-builder-global/com.iqi.mirobotbuilderglobal/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/mi-robot-builder-global/com.iqi.mirobotbuilderglobal/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.7.6</div><div class="meta-date">01.01.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/mi-robot-builder-global/id1322903280" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/mi-robot-builder-global/id1322903280">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="ONEBOT BRICK Global ONEBOT BRICK（国际版） com.aiqi.onebotbrick onebotbrick">
+      <td class="logo"><img src="images/logos/onebotbrick.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">ONEBOT BRICK Global</div>
+        <div class="name-zh">ONEBOT BRICK（国际版）</div>
+        <div class="name-pkg">com.aiqi.onebotbrick</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.3.26</div><div class="meta-date">08.10.2023</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/onebot-brick/com.aiqi.onebotbrick/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/onebot-brick/com.aiqi.onebotbrick/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.3.26</div><div class="meta-date">27.09.2023</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/onebot-brick/id1570399383" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/onebot-brick/id1570399383">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="Mi Robot Builder Mi Robot Builder com.iqi.mirobotbuilder mirobotbuilder">
+      <td class="logo"><img src="images/logos/mirobotbuilder.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">Mi Robot Builder</div>
+        <div class="name-zh">Mi Robot Builder</div>
+        <div class="name-pkg">com.iqi.mirobotbuilder</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.5.0</div><div class="meta-date">07.11.2017</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/mi-robot-builder/com.iqi.mirobotbuilder/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/mi-robot-builder/com.iqi.mirobotbuilder/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.5.0</div><div class="meta-date">15.11.2017</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/us/app/mi-robot-builder/id1239378456" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/us/app/mi-robot-builder/id1239378456">QR</button>
+      </div></td>
+    </tr>
+    <tr data-search="ONEBOT Mini ONEBOT Mini com.aiqi.onebotmini.edu edu">
+      <td class="logo"><img src="images/logos/onebotmini.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">ONEBOT Mini</div>
+        <div class="name-zh">ONEBOT Mini</div>
+        <div class="name-pkg">com.aiqi.onebotmini.edu</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.0</div><div class="meta-date">19.01.2020</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/onebot-mini/com.aiqi.onebotmini.edu/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/onebot-mini/com.aiqi.onebotmini.edu/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">—</div><div class="meta-date">—</div></td>
+      <td class="download"><div class="dl-cell"><span class="dl-stub dl-btn dl-mobile">—</span><span class="dl-stub dl-qr dl-desktop">QR</span></div></td>
+    </tr>
+    <tr data-search="mihongshijie 弥虹视界 com.aiqi.mihongshijie mihongshijie">
+      <td class="logo"><img src="images/logos/mihongshijie.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">mihongshijie</div>
+        <div class="name-zh">弥虹视界</div>
+        <div class="name-pkg">com.aiqi.mihongshijie</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">—</div><div class="meta-date">—</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-mobile" href="https://apkpure.com/%E5%BC%A5%E8%99%B9%E8%A7%86%E7%95%8C/com.aiqi.mihongshijie/download" rel="noopener noreferrer" target="_blank">APK</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apkpure.com/%E5%BC%A5%E8%99%B9%E8%A7%86%E7%95%8C/com.aiqi.mihongshijie/download">QR</button>
+      </div></td>
+      <td class="meta meta-stack"><div class="meta-ver">—</div><div class="meta-date">—</div></td>
+      <td class="download"><div class="dl-cell"><span class="dl-stub dl-btn dl-mobile">—</span><span class="dl-stub dl-qr dl-desktop">QR</span></div></td>
+    </tr>
+    <tr data-search="WaterPipe Circuits 水管电路 com.aiqi.BlockCirciut BlockCirciut">
+      <td class="logo"><img src="images/logos/blockcircuit.png" alt="" width="72" height="72"></td>
+      <td class="names">
+        <div class="name-en">WaterPipe Circuits</div>
+        <div class="name-zh">水管电路</div>
+        <div class="name-pkg">com.aiqi.BlockCirciut</div>
+      </td>
+      <td class="meta meta-stack"><div class="meta-ver">—</div><div class="meta-date">—</div></td>
+      <td class="download"><div class="dl-cell"><span class="dl-stub dl-btn dl-mobile">—</span><span class="dl-stub dl-qr dl-desktop">QR</span></div></td>
+      <td class="meta meta-stack"><div class="meta-ver">1.0.0</div><div class="meta-date">25.03.2022</div></td>
+      <td class="download"><div class="dl-cell">
+        <a class="dl-live dl-ios dl-mobile" href="https://apps.apple.com/cn/app/%E6%B0%B4%E7%AE%A1%E7%94%B5%E8%B7%AF/id1591339529" rel="noopener noreferrer" target="_blank">App Store</a>
+        <button type="button" class="dl-qr-btn dl-btn dl-desktop" data-qr-url="https://apps.apple.com/cn/app/%E6%B0%B4%E7%AE%A1%E7%94%B5%E8%B7%AF/id1591339529">QR</button>
+      </div></td>
+    </tr>
+    </tbody>
+  </table>
+      </div>
+    </div>
+  </div>
+  <div id="qr-popover" class="qr-popover" hidden>
+    <div class="qr-popover__panel" role="dialog" aria-modal="true" aria-label="QR code">
+      <button type="button" class="qr-popover__close" id="qr-popover-close" aria-label="Close">×</button>
+      <div id="qr-popover-host" class="qr-popover__host" role="img" aria-label="QR code"></div>
+    </div>
+  </div>
+  <script src="js/qr-creator/dist/qr-creator.min.js"></script>
+  <script>
+    (function () {
+      const input = document.getElementById('app-search');
+      const noResults = document.getElementById('no-results');
+      const rows = [...document.querySelectorAll('#app-table tbody tr')];
+      for (const tr of rows) {
+        if (!tr.dataset.search) {
+          tr.dataset.search = tr.textContent.replace(/\s+/g, ' ').trim();
+        }
+      }
+      function filter() {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        for (const tr of rows) {
+          const hay = tr.dataset.search.toLowerCase();
+          const match = !q || hay.includes(q);
+          tr.hidden = !match;
+          if (match) visible++;
+        }
+        noResults.classList.toggle('visible', Boolean(q) && visible === 0);
+      }
+      input.addEventListener('input', filter);
+
+      const popover = document.getElementById('qr-popover');
+      const qrHost = document.getElementById('qr-popover-host');
+      const popoverClose = document.getElementById('qr-popover-close');
+      const panel = popover.querySelector('.qr-popover__panel');
+
+      function closeQrPopover() {
+        popover.hidden = true;
+        qrHost.replaceChildren();
+      }
+
+      function openQrPopover(url) {
+        qrHost.replaceChildren();
+        QrCreator.render({
+          text: url,
+          radius: 0,
+          ecLevel: 'M',
+          size: 200,
+        }, qrHost);
+        popover.hidden = false;
+        popoverClose.focus();
+      }
+
+      document.querySelectorAll('.dl-qr-btn[data-qr-url]').forEach((btn) => {
+        btn.addEventListener('click', () => openQrPopover(btn.dataset.qrUrl));
+      });
+
+      popoverClose.addEventListener('click', closeQrPopover);
+      popover.addEventListener('click', (e) => {
+        if (e.target === popover) closeQrPopover();
+      });
+      panel.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !popover.hidden) closeQrPopover();
+      });
+    })();
+  </script>
+</body>
+</html>

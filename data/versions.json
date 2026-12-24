@@ -1,0 +1,349 @@
+{
+  "fetchedAt": "2026-12-24T22:39:50.360Z",
+  "apps": [
+    {
+      "packageName": "com.aiqi.somaticbuildingtp",
+      "android": {
+        "ok": true,
+        "source": "html:danji100.com",
+        "version": "1.4.7",
+        "releaseDate": "2023-10-23T00:00:00Z",
+        "releaseDateDisplay": "23.10.2023"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "6450128550",
+        "bundleId": "com.aiqi.somaticbuildingtp",
+        "version": "1.4.7",
+        "releaseDate": "2023-08-03T10:56:56Z",
+        "releaseDateDisplay": "03.08.2023"
+      }
+    },
+    {
+      "packageName": "com.aiqi.blockworld",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.blockworld",
+        "version": "1.3.42",
+        "releaseDate": "2025-03-20T15:13:08+00:00",
+        "releaseDateDisplay": "20.03.2025"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1397266312",
+        "bundleId": "com.aiqi.blockworld",
+        "version": "1.3.39",
+        "releaseDate": "2024-08-07T15:14:30Z",
+        "releaseDateDisplay": "07.08.2024"
+      }
+    },
+    {
+      "packageName": "com.aiqi.robotwar",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.robotwar",
+        "version": "2.1.8",
+        "releaseDate": "2024-08-21T15:15:40+00:00",
+        "releaseDateDisplay": "21.08.2024"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1504199065",
+        "bundleId": "com.aiqi.robotwar",
+        "version": "2.1.7",
+        "releaseDate": "2024-03-01T08:19:02Z",
+        "releaseDateDisplay": "01.03.2024"
+      }
+    },
+    {
+      "packageName": "com.aiqi.onebotwartw",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.onebotwartw",
+        "version": "1.0.0",
+        "releaseDate": "2025-07-21T12:06:14+00:00",
+        "releaseDateDisplay": "21.07.2025"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1562954143",
+        "bundleId": "com.aiqi.onebotwar",
+        "version": "1.1.3",
+        "releaseDate": "2022-10-01T10:19:59Z",
+        "releaseDateDisplay": "01.10.2022"
+      }
+    },
+    {
+      "packageName": "com.aiqi.SuperHandleGlobal",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.SuperHandleGlobal",
+        "version": "1.0.5",
+        "releaseDate": "2025-11-26T17:45:32+00:00",
+        "releaseDateDisplay": "26.11.2025"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "6462661491",
+        "bundleId": "com.aiqi.SuperHandleGloble",
+        "version": "1.0.4",
+        "releaseDate": "2023-09-21T18:14:31Z",
+        "releaseDateDisplay": "21.09.2023"
+      }
+    },
+    {
+      "packageName": "com.aiqi.qianniansun",
+      "android": {
+        "ok": true,
+        "source": "html:cr173.com",
+        "version": "1.0.1",
+        "releaseDate": "2026-06-27T09:11:52",
+        "releaseDateDisplay": "27.06.2026"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1501128481",
+        "bundleId": "com.aiqi.qianniansun",
+        "version": "1.0.1",
+        "releaseDate": "2020-08-20T22:36:59Z",
+        "releaseDateDisplay": "20.08.2020"
+      }
+    },
+    {
+      "packageName": "com.aiqi.onebotCrawler",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.onebotCrawler",
+        "version": "1.4.2",
+        "releaseDate": "2020-03-17T00:28:22+00:00",
+        "releaseDateDisplay": "17.03.2020"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1460564982",
+        "bundleId": "com.aiqi.onebotCrawler",
+        "version": "1.4.2",
+        "releaseDate": "2020-03-03T18:44:23Z",
+        "releaseDateDisplay": "03.03.2020"
+      }
+    },
+    {
+      "packageName": "com.aiqi.onebot",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.onebot",
+        "version": "1.3.0",
+        "releaseDate": "2020-02-03T03:24:15+00:00",
+        "releaseDateDisplay": "03.02.2020"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1390537343",
+        "bundleId": "com.aiqi.onebot",
+        "version": "1.2.1",
+        "releaseDate": "2019-12-21T01:39:06Z",
+        "releaseDateDisplay": "21.12.2019"
+      }
+    },
+    {
+      "packageName": "com.aiqi.onebotPro",
+      "android": null,
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1476510543",
+        "bundleId": "com.aiqi.onebotPro",
+        "version": "1.2.0",
+        "releaseDate": "2020-12-31T01:50:13Z",
+        "releaseDateDisplay": "31.12.2020"
+      }
+    },
+    {
+      "packageName": "com.aiqi.miminirobot",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.miminirobot",
+        "version": "1.0.3",
+        "releaseDate": "2020-03-11T18:13:12+00:00",
+        "releaseDateDisplay": "11.03.2020"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1402505831",
+        "bundleId": "com.aiqi.miminirobot",
+        "version": "1.0.1",
+        "releaseDate": "2021-09-15T07:00:00Z",
+        "releaseDateDisplay": "15.09.2021"
+      }
+    },
+    {
+      "packageName": "com.iqi.MiTuBuilder",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.iqi.MiTuBuilder",
+        "version": "3.0.1",
+        "releaseDate": "2022-09-09T15:19:26+00:00",
+        "releaseDateDisplay": "09.09.2022"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1166057914",
+        "bundleId": "com.iqi.MituBuilder",
+        "version": "3.0.1",
+        "releaseDate": "2022-03-24T05:56:11Z",
+        "releaseDateDisplay": "24.03.2022"
+      }
+    },
+    {
+      "packageName": "com.aiqi.BlockProgramming",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.BlockProgramming",
+        "version": "5.1.3",
+        "releaseDate": "2024-11-26T15:06:22+00:00",
+        "releaseDateDisplay": "26.11.2024"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1531660263",
+        "bundleId": "com.aiqi.BlockProgramming",
+        "version": "5.1.3",
+        "releaseDate": "2024-03-13T02:21:11Z",
+        "releaseDateDisplay": "13.03.2024"
+      }
+    },
+    {
+      "packageName": "com.aiqi.marswar",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.marswar",
+        "version": "1.0.4",
+        "releaseDate": "2024-11-26T15:14:45+00:00",
+        "releaseDateDisplay": "26.11.2024"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1596565175",
+        "bundleId": "com.aiqi.marswar",
+        "version": "1.0.1",
+        "releaseDate": "2021-12-15T08:01:08Z",
+        "releaseDateDisplay": "15.12.2021"
+      }
+    },
+    {
+      "packageName": "com.iqi.mirobotbuilderglobal",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.iqi.mirobotbuilderglobal",
+        "version": "1.7.4",
+        "releaseDate": "2019-03-22T14:42:01+00:00",
+        "releaseDateDisplay": "22.03.2019"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1322903280",
+        "bundleId": "com.iqi.mirobotbuilderglobal",
+        "version": "1.7.6",
+        "releaseDate": "2020-01-01T08:00:00Z",
+        "releaseDateDisplay": "01.01.2020"
+      }
+    },
+    {
+      "packageName": "com.aiqi.onebotbrick",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.onebotbrick",
+        "version": "1.3.26",
+        "releaseDate": "2023-10-08T17:49:45+00:00",
+        "releaseDateDisplay": "08.10.2023"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1570399383",
+        "bundleId": "com.aiqi.onebotbrick",
+        "version": "1.3.26",
+        "releaseDate": "2023-09-27T01:15:48Z",
+        "releaseDateDisplay": "27.09.2023"
+      }
+    },
+    {
+      "packageName": "com.iqi.mirobotbuilder",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.iqi.mirobotbuilder",
+        "version": "1.5.0",
+        "releaseDate": "2017-11-07T22:28:33+00:00",
+        "releaseDateDisplay": "07.11.2017"
+      },
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1239378456",
+        "bundleId": "com.iqi.mirobotbuilder",
+        "version": "1.5.0",
+        "releaseDate": "2017-11-15T15:37:42Z",
+        "releaseDateDisplay": "15.11.2017"
+      }
+    },
+    {
+      "packageName": "com.aiqi.onebotmini.edu",
+      "android": {
+        "ok": true,
+        "source": "apkpure",
+        "packageName": "com.aiqi.onebotmini.edu",
+        "version": "1.0.0",
+        "releaseDate": "2020-01-19T07:23:38+00:00",
+        "releaseDateDisplay": "19.01.2020"
+      },
+      "ios": null
+    },
+    {
+      "packageName": "com.aiqi.mihongshijie",
+      "android": {
+        "ok": false,
+        "error": "no version data in response"
+      },
+      "ios": null
+    },
+    {
+      "packageName": "com.aiqi.BlockCirciut",
+      "android": null,
+      "ios": {
+        "ok": true,
+        "source": "app-store",
+        "appId": "1591339529",
+        "bundleId": "com.aiqi.BlockCirciut",
+        "version": "1.0.0",
+        "releaseDate": "2022-03-25T01:22:33Z",
+        "releaseDateDisplay": "25.03.2022"
+      }
+    }
+  ]
+}

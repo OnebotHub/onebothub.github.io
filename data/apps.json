@@ -1,0 +1,240 @@
+{
+  "title": "Applications",
+  "apps": [
+    {
+      "id": "somaticbuildingtp",
+      "packageName": "com.aiqi.somaticbuildingtp",
+      "nameEn": "Somatic Building",
+      "nameZh": "体感积木",
+      "logo": "images/logos/somaticbuildingtp.png",
+      "android": {
+        "url": "https://www.danji100.com/app/202399.html"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/cn/app/%E4%BD%93%E6%84%9F%E7%A7%AF%E6%9C%A8/id6450128550"
+      }
+    },
+    {
+      "id": "blockworld",
+      "packageName": "com.aiqi.blockworld",
+      "nameEn": "ONEBOT BRICK",
+      "nameZh": "积木世界",
+      "logo": "images/logos/blockworld.png",
+      "android": {
+        "url": "https://apkpure.com/ji-mu-shi-jie/com.aiqi.blockworld/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/%E7%A7%AF%E6%9C%A8%E4%B8%96%E7%95%8C/id1397266312"
+      }
+    },
+    {
+      "id": "robotwar",
+      "packageName": "com.aiqi.robotwar",
+      "nameEn": "Jupiter Dawn",
+      "nameZh": "木星黎明",
+      "logo": "images/logos/robotwar.png",
+      "android": {
+        "url": "https://apkpure.com/mu-xing-li-ming/com.aiqi.robotwar/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8E/id1504199065"
+      }
+    },
+    {
+      "id": "onebotwartw",
+      "packageName": "com.aiqi.onebotwartw",
+      "nameEn": "Jupiter Dawn X",
+      "nameZh": "木星黎明X",
+      "logo": "images/logos/solarX.png",
+      "android": {
+        "url": "https://apkpure.com/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8Ex/com.aiqi.onebotwartw/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/%E6%9C%A8%E6%98%9F%E9%BB%8E%E6%98%8Ex/id1562954143"
+      }
+    },
+    {
+      "id": "SuperHandleGlobal",
+      "packageName": "com.aiqi.SuperHandleGlobal",
+      "nameEn": "Super Controller",
+      "nameZh": "超级手柄",
+      "logo": "images/logos/SuperHandleGlobal.png",
+      "android": {
+        "url": "https://apkpure.com/super-controller/com.aiqi.SuperHandleGlobal/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/supercontroller/id6462661491"
+      }
+    },
+    {
+      "id": "qianniansun",
+      "packageName": "com.aiqi.qianniansun",
+      "nameEn": "Thousand-year tenon",
+      "nameZh": "千年榫",
+      "logo": "images/logos/qianniansun.png",
+      "android": {
+        "url": "https://www.cr173.com/soft/1248925.html"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/%E5%8D%83%E5%B9%B4%E6%A6%AB/id1501128481"
+      }
+    },
+    {
+      "id": "onebotCrawler",
+      "packageName": "com.aiqi.onebotCrawler",
+      "nameEn": "Circle Tracker",
+      "nameZh": "ONEBOT 反履机甲",
+      "logo": "images/logos/onebotCrawler.png",
+      "android": {
+        "url": "https://apkpure.com/circle-tracker/com.aiqi.onebotCrawler/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/circle-tracker/id1460564982"
+      }
+    },
+    {
+      "id": "onebot",
+      "packageName": "com.aiqi.onebot",
+      "nameEn": "ONEBOT EDU",
+      "nameZh": "ONEBOT EDU",
+      "logo": "images/logos/onebot.png",
+      "android": {
+        "url": "https://apkpure.com/onebot-edu/com.aiqi.onebot/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/onebot-edu/id1390537343"
+      }
+    },
+    {
+      "id": "onebotPro",
+      "packageName": "com.aiqi.onebotPro",
+      "nameEn": "ONEBOT",
+      "nameZh": "ONEBOT",
+      "logo": "images/logos/onebotPro.png",
+      "ios": {
+        "url": "https://apps.apple.com/us/app/onebot/id1476510543"
+      }
+    },
+    {
+      "id": "miminirobot",
+      "packageName": "com.aiqi.miminirobot",
+      "nameEn": "Mi Mini Robot Builder",
+      "nameZh": "米兔智能积木",
+      "logo": "images/logos/hydra.png",
+      "android": {
+        "url": "https://apkpure.com/mi-mini-robot-builder/com.aiqi.miminirobot/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/mi-mini-robot-builder/id1402505831"
+      }
+    },
+    {
+      "id": "MiTuBuilder",
+      "packageName": "com.iqi.MiTuBuilder",
+      "nameEn": "MiTuBuilder",
+      "nameZh": "积木机器人",
+      "logo": "images/logos/mitubuilder.png",
+      "android": {
+        "url": "https://apkpure.com/ji-mu-ji-qi-ren/com.iqi.MiTuBuilder/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/%E7%A7%AF%E6%9C%A8%E6%9C%BA%E5%99%A8%E4%BA%BA/id1166057914"
+      }
+    },
+    {
+      "id": "BlockProgramming",
+      "packageName": "com.aiqi.BlockProgramming",
+      "nameEn": "Dragonfly Programming",
+      "nameZh": "蜻蜓编程",
+      "logo": "images/logos/blockprogrammin.png",
+      "android": {
+        "url": "https://apkpure.com/qing-ting-bian-cheng/com.aiqi.BlockProgramming/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/cn/app/%E8%9C%BB%E8%9C%93%E7%BC%96%E7%A8%8B/id1531660263"
+      }
+    },
+    {
+      "id": "marswar",
+      "packageName": "com.aiqi.marswar",
+      "nameEn": "Mars Rover",
+      "nameZh": "火星漫游",
+      "logo": "images/logos/marsRover.png",
+      "android": {
+        "url": "https://apkpure.com/huo-xing-man-you/com.aiqi.marswar/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/cn/app/%E7%81%AB%E6%98%9F%E6%BC%AB%E6%B8%B8/id1596565175"
+      }
+    },
+    {
+      "id": "mirobotbuilderglobal",
+      "packageName": "com.iqi.mirobotbuilderglobal",
+      "nameEn": "Mi Robot Builder Global",
+      "nameZh": "Mi Robot Builder Global",
+      "logo": "images/logos/mirobotbuilderglobal.png",
+      "android": {
+        "url": "https://apkpure.com/mi-robot-builder-global/com.iqi.mirobotbuilderglobal/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/mi-robot-builder-global/id1322903280"
+      }
+    },
+    {
+      "id": "onebotbrick",
+      "packageName": "com.aiqi.onebotbrick",
+      "nameEn": "ONEBOT BRICK Global",
+      "nameZh": "ONEBOT BRICK（国际版）",
+      "logo": "images/logos/onebotbrick.png",
+      "android": {
+        "url": "https://apkpure.com/onebot-brick/com.aiqi.onebotbrick/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/onebot-brick/id1570399383"
+      }
+    },
+    {
+      "id": "mirobotbuilder",
+      "packageName": "com.iqi.mirobotbuilder",
+      "nameEn": "Mi Robot Builder",
+      "nameZh": "Mi Robot Builder",
+      "logo": "images/logos/mirobotbuilder.png",
+      "android": {
+        "url": "https://apkpure.com/mi-robot-builder/com.iqi.mirobotbuilder/download"
+      },
+      "ios": {
+        "url": "https://apps.apple.com/us/app/mi-robot-builder/id1239378456"
+      }
+    },
+    {
+      "id": "edu",
+      "packageName": "com.aiqi.onebotmini.edu",
+      "nameEn": "ONEBOT Mini",
+      "nameZh": "ONEBOT Mini",
+      "logo": "images/logos/onebotmini.png",
+      "android": {
+        "url": "https://apkpure.com/onebot-mini/com.aiqi.onebotmini.edu/download"
+      }
+    },
+    {
+      "id": "mihongshijie",
+      "packageName": "com.aiqi.mihongshijie",
+      "nameEn": "mihongshijie",
+      "nameZh": "弥虹视界",
+      "logo": "images/logos/mihongshijie.png",
+      "android": {
+        "url": "https://apkpure.com/%E5%BC%A5%E8%99%B9%E8%A7%86%E7%95%8C/com.aiqi.mihongshijie/download"
+      }
+    },
+    {
+      "id": "BlockCirciut",
+      "packageName": "com.aiqi.BlockCirciut",
+      "nameEn": "WaterPipe Circuits",
+      "nameZh": "水管电路",
+      "logo": "images/logos/blockcircuit.png",
+      "ios": {
+        "url": "https://apps.apple.com/cn/app/%E6%B0%B4%E7%AE%A1%E7%94%B5%E8%B7%AF/id1591339529"
+      }
+    }
+  ]
+}
