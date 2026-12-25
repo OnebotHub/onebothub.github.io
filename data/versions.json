@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T22:39:50.360Z",
+  "fetchedAt": "2026-12-25T00:07:50.705Z",
   "apps": [
     {
       "packageName": "com.aiqi.somaticbuildingtp",
@@ -67,8 +67,8 @@
         "source": "apkpure",
         "packageName": "com.aiqi.onebotwartw",
         "version": "1.0.0",
-        "releaseDate": "2025-07-21T12:06:14+00:00",
-        "releaseDateDisplay": "21.07.2025"
+        "releaseDate": "2022-11-03T05:08:02+00:00",
+        "releaseDateDisplay": "03.11.2022"
       },
       "ios": {
         "ok": true,
@@ -87,8 +87,8 @@
         "source": "apkpure",
         "packageName": "com.aiqi.SuperHandleGlobal",
         "version": "1.0.5",
-        "releaseDate": "2025-11-26T17:45:32+00:00",
-        "releaseDateDisplay": "26.11.2025"
+        "releaseDate": "2025-04-04T00:31:45+00:00",
+        "releaseDateDisplay": "04.04.2025"
       },
       "ios": {
         "ok": true,
@@ -279,7 +279,7 @@
         "source": "apkpure",
         "packageName": "com.aiqi.onebotbrick",
         "version": "1.3.26",
-        "releaseDate": "2023-10-08T17:49:45+00:00",
+        "releaseDate": "2023-10-08T15:22:26+00:00",
         "releaseDateDisplay": "08.10.2023"
       },
       "ios": {
